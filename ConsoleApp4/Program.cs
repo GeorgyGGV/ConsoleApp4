@@ -82,6 +82,14 @@ public class Farm
         }
     }
 
+    public decimal filled_space()
+    {
+        {
+            decimal filled_space = 0;
+            return filled_space = (used_building_space() + used_garden_space())/Size *100;
+        }
+    }
+
     public bool add_garden(Garden garden)
     {
         if (garden.Size + used_space() > Size)
@@ -112,7 +120,7 @@ public class Farm
 
     public void Report()
     {
-        Console.WriteLine($"Farm Details: {Name} have {Size}, also there are:");
+        Console.WriteLine($"Farm Details: {Name} have {Size} and it is filled by {filled_space()} %, also there are:");
         Console.Write("Gardens:");
         foreach (var garden in Garden)
         {
